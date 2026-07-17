@@ -229,15 +229,15 @@ GitHubは自由課題に取り組む際に極めて役に立つはずである�
 
 ### GitHub ###
 
-<https://github.com/> から Sign up する．大学のメールアドレスで登録するのが良い(Continue with Google から Sign up すれば SSO が利用できる)．学生は[GitHub Education](https://docs.github.com/ja/education/about-github-education/github-education-for-students/about-github-education-for-students)に登録すればCopilot [^copilot_privacy_update]およびそのプレミアム機能を無料で利用できる(大学のメールアドレスでの登録と学生証の提出が必要; [Settings](https://github.com/settings) → Billing and licensing → [Education benefits](https://github.com/settings/education/benefits) から申請)．
+<https://github.com/> から Sign up する．大学のメールアドレスで登録するのがよい(Continue with Google から Sign up すれば SSO が利用できる)．学生は[GitHub Education](https://docs.github.com/ja/education/about-github-education/github-education-for-students/about-github-education-for-students)に登録すればCopilot [^copilot_privacy_update]およびそのプレミアム機能を無料で利用できる(大学のメールアドレスでの登録と学生証の提出が必要; [Settings](https://github.com/settings) → Billing and licensing → [Education benefits](https://github.com/settings/education/benefits) から申請)．
 
 [^copilot_privacy_update]: [Updates to GitHub Copilot interaction data usage policy](https://github.blog/news-insights/company-news/updates-to-github-copilot-interaction-data-usage-policy/) のアナウンスのとおり2026年4月24日以降，Copilot等におけるインタラクションデータ(入力，出力，コードスニペット，関連コンテキスト等)は，ユーザーがオプトアウトしない限り，AIモデルの学習と改善に使用される．学習に利用されたくないデータ(研究等で利用する部外秘のデータやプライベートなデータ等)については，Copilot等での利用を避けるか，必要に応じてオプトアウトすること．[GitHub Copilot Settings](https://github.com/settings/copilot/features) の `Allow GitHub to use my data for AI model training` でオプトアウトできる．
 
-なお，就職活動などで過去の自身のコードを自身の実績のアピールとして利用することも考えられる．したがって，他の人から見られるかもしれないことを考慮したほうが良い．具体的にはアカウント名など(もちろん好みのアカウント名で良いですが)．
+なお，就職活動などで過去の自身のコードを自身の実績のアピールとして利用することも考えられる．したがって，他の人から見られるかもしれないことを考慮したほうがよい．具体的にはアカウント名など(もちろん好みのアカウント名でよいですが)．
 
 筒井の場合は <https://github.com/htsutsui> がユーザのトップページになる．Repository (レポジトリ; 格納庫の意味)という単位でコード(プロジェクト)は管理される．この単位で Git で取り出したり，サーバに送ったりする．
 
-まずは『ユーザー名のレポジトリを作成し，そこに `README.md` を配置する』を目指すと良い．`README.md` ([markdown 形式](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)で記載する; GitHub 独自の方言がある)の内容はユーザのトップページに表示され，自身のスキルをここに列挙する(そしてアピールする)などで利用されるらしい．
+まずは『ユーザー名のレポジトリを作成し，そこに `README.md` を配置する』を目指すとよい．`README.md` ([markdown 形式](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)で記載する; GitHub 独自の方言がある)の内容はユーザのトップページに表示され，自身のスキルをここに列挙する(そしてアピールする)などで利用されるらしい．
 
 ### GitHubへのアクセス ###
 
@@ -249,13 +249,13 @@ git clone https://github.com/HU-ICN/huengmnexii/
 
 公開されているコードを取り出すだけであれば，上記で十分だが，自身のコードをサーバ(GitHub)に送るなどするには認証を行う必要がある．一般的には SSH の鍵ペアを作成し，公開鍵を GitHub に登録し，秘密鍵を用いて SSH にて接続する．ただし初学者には少し大変なので，以下では HTTPS およびトークンを利用する方法を紹介する．<https://github.com/settings/tokens> にて(自分専用の)トークンを生成して，それを用いてアクセスする．
 
-と，思っていたが，vscode を利用するとトークンやSSHなどを気にせず GitHub にアクセスできるようである(内部で結局トークンを得ている様子)．Git の操作も vscode にて GUI で行えるので，そちらを用いる場合は適宜読み飛ばして良い(実際にコマンドを打って使ったほうが理解はしやすいはず)．
+と，思っていたが，vscode を利用するとトークンやSSHなどを気にせず GitHub にアクセスできるようである(内部で結局トークンを得ている様子)．Git の操作も vscode にて GUI で行えるので，そちらを用いる場合は適宜読み飛ばしてよい(実際にコマンドを打って使ったほうが理解はしやすいはず)．
 
 ### GitHub上でのレポジトリの作成 ###
 
 『ユーザー名のレポジトリを作成し，そこに `README.md` を配置する』を目指す．
 
-<https://github.com/new> からユーザ名と同じレポジトリを作成する．Choose visibility が Public だといきなり公開されるので，Private にしておくと良いかもしれない．`Add README` なども選択せず，このまま作成(Create repository)する．
+<https://github.com/new> からユーザ名と同じレポジトリを作成する．Choose visibility が Public だといきなり公開されるので，Private にしておくとよいかもしれない．`Add README` なども選択せず，このまま作成(Create repository)する．
 
 ![](images/sec01_github_newrepo0.png)
 
@@ -306,12 +306,6 @@ git clone https://github.com/HU-ICN/huengmnexii/
 -   `https://github.com/<username>/<username>` をブラウザで開いて確認する．
 
 
-<!--
-
-/usr/share/code/resources/app/node_modules/@vscode/codicons/src/icons/files.svg
-/usr/share/code/resources/app/node_modules/@vscode/codicons/src/icons/git-branch.svg
-
--->
 
 その他，左端のアイコンが縦に並んでいる部分(アクティビティバー; [Activity Bar](https://code.visualstudio.com/api/ux-guidelines/activity-bar))で，
 
@@ -327,9 +321,9 @@ git clone https://github.com/HU-ICN/huengmnexii/
 
 <https://github.com/settings/tokens> (Settings → Developer Settings → Personal access tokens → Tokens (classic)) から **Generate new token (classic)** (For general use) に進む．その後以下を入力する．
 
--   Note: 何に使うトークンかの自分用のメモを入れ(日付などで良いと思う)
+-   Note: 何に使うトークンかの自分用のメモを入れ(日付などでよいと思う)
 -   Expiration: 30 days (default)
-    -   長期間有効なトークンだと危険なので default で良い(安全; ただし30日後に再度生成する必要がある)
+    -   長期間有効なトークンだと危険なので default でよい(安全; ただし30日後に再度生成する必要がある)
     -   No expiration としても不要になったトークンは無効化できる
 -   Select scopes で以下を選択する．
     -   `repo` (全部)
@@ -363,7 +357,7 @@ The minimum required scopes are 'repo', 'read:org', 'workflow'.
 ```
 
 これで，このトークンの所有者(つまり自分)の権限で GitHub にアクセスできるようになる．
-なお上記は，基本的には `/home/<username>/.git-credentials` ファイルに以下の様な内容を書き込むだけである．トークンが変更になる場合は直接変更しても良い．
+なお上記は，基本的には `/home/<username>/.git-credentials` ファイルに以下の様な内容を書き込むだけである．トークンが変更になる場合は直接変更してもよい．
 
 ```
 https://<username>:<token>@github.com
@@ -388,9 +382,9 @@ git clone https://github.com/<username>/<username>
 ```
 
 これで `<username>` というフォルダができる．これはWorking Tree (Working Directory)と呼ばれる．
-そこには `.git/` というフォルダがあり，その中に管理用のファイルが保持されている(通常は直接操作しないが `git` コマンドが利用する; ローカルレポジトリの実体がここに保持されている; Working Treeも含めてローカルレポジトリと呼ぶこともある)．`<username>` というフォルダ(Working Tree)自体がプロジェクトのトップ階層扱いになるので，vscode でこのフォルダを開くと良い(以下のようなコマンドを使わずとも vscode が親切にしてくれるかもしれない; [参考](https://code.visualstudio.com/docs/sourcecontrol/github))．
+そこには `.git/` というフォルダがあり，その中に管理用のファイルが保持されている(通常は直接操作しないが `git` コマンドが利用する; ローカルレポジトリの実体がここに保持されている; Working Treeも含めてローカルレポジトリと呼ぶこともある)．`<username>` というフォルダ(Working Tree)自体がプロジェクトのトップ階層扱いになるので，vscode でこのフォルダを開くとよい(以下のようなコマンドを使わずとも vscode が親切にしてくれるかもしれない; [参考](https://code.visualstudio.com/docs/sourcecontrol/github))．
 
-はじめて git を利用する場合は以下のコマンドにより，自身の情報を設定する(この情報が `commit` の際に記録される)．設定は `/home/<username>/.gitconfig` に保持される(一度設定するだけで良い)．
+はじめて git を利用する場合は以下のコマンドにより，自身の情報を設定する(この情報が `commit` の際に記録される)．設定は `/home/<username>/.gitconfig` に保持される(一度設定するだけでよい)．
 
 ```console
 $ git config --global user.name "Hiroshi Tsutsui"
@@ -477,8 +471,7 @@ Date:   Sat Apr 11 21:28:38 2026 +0900
     first commit
 ```
 
-ここで，`main` はブランチ，`origin` はリモートと呼ばれる(このあたりから難しくなる)．
-`git push` でリモートレポジトリである `origin` に送る．
+ここで，`main` はブランチ名，`origin` はリモートレポジトリに付けられたローカル側での名前である(このあたりから難しくなる)．`git push` により，ローカルの `main` ブランチの内容を，リモート(`origin`)上の `main` ブランチに反映する．
 
 ```console
 $ git push
@@ -609,7 +602,7 @@ $ git fetch
 $ git merge origin/main
 ```
 
-上記では幸い自動的に `merge` が行われたが，ソースコードの同じ行を複数人が修正すると衝突(conflict)が発生してややこしいことになる(ファイルを修正して，`git add` のうえ `git commit` する，ことで解決できる)．詳細すぎるので，これについては別途各自調べよ(そのような状態を作ってみると良いかもしれない)．
+上記では幸い自動的に `merge` が行われたが，ソースコードの同じ行を複数人が修正すると衝突(conflict)が発生してややこしいことになる(ファイルを修正して，`git add` のうえ `git commit` する，ことで解決できる)．詳細すぎるので，これについては別途各自調べよ(そのような状態を作ってみるとよいかもしれない)．
 
 `git push` であるが，手元の `main` を `origin/main` に送るだけでなく，`origin/main-tsutsui-fix` などのリモートレポジトリ `origin` の新たな branch に送ることもできる．
 
@@ -630,7 +623,7 @@ To https://github.com/htsutsui/htsutsui
  * [new branch]      main -> main-tsutsui-fix
 ```
 
-remote からの message にあるように，これで pull request を上記 URL にアクセスして作成することができる．
+remote からのメッセージにあるように，これで pull request を上記 URL にアクセスして作成することができる．
 
 通常は `main` に直接送られると皆が混乱するので，pull request を作成して他のユーザに review してもらってからその変更を `main` に取り込む．
 
@@ -640,31 +633,32 @@ remote からの message にあるように，これで pull request を上記 U
 
 -   `git clone`: レポジトリを clone する
 -   `git add <file>`: ファイルをステージする
--   `git reset <file>`: Staging を取り消す
+-   `git restore --staged <file>`: Staging を取り消す
+    -   `git reset <file>`: Staging を取り消す(古くから使われているやり方; `git restore` の導入は2019年8月の Git 2.23 より)
 -   `git commit -m "Comment"`: Commit する(`-m "Comment"` がなければ nano か vi が起動する; 設定できる)．
 -   `git log`: log を確認する(`--stat` や `-p` や `--graph` の option がよく用いられる)．
--   `git diff`: 最新の commit からの差分を表示する(引数で様々な差分表示が可能)．
+-   `git diff`: Working Tree の未ステージの変更(差分)を表示する(引数で様々な差分表示が可能)．
 -   `git status`: 手元のレポジトリの状態の確認(`-s` で simple な表示になる)
--   `git remote`: remote の操作．`origin` の他の remote を追加するなども可能．
--   `git branch`: branch の操作．新たな branch を作成したりなど．
+-   `git remote`: remote の操作．`origin` 以外の remote を追加するなども可能．
+-   `git branch`: branch の操作．新たな branch を作成するなど．
 -   `git switch`: branch の切り替え
--   `git fetch`: remote の情報の fetch
+-   `git fetch`: remote の更新情報を取得する(Working Tree は更新されない)
 -   `git init`: 初期化
--   `git merge`: branch の merge (取り込み)
--   `git rebase`: 現在の branch を，指定した branch に繋ぐ(rebase)
--   `git reset`: branch を特定の commit の位置に reset する
-    -   `--hard`: ファイルが更新される
-    -   `--mixed`: ファイルは更新されない(default)
+-   `git merge`: 他の branch の変更を現在の branch に取り込む
+-   `git rebase`: 現在の branch の変更を，指定した branch の先につなぎ直す
+-   `git reset`: branch の位置や staging 状態を特定の commit に reset する
+    -   `--hard`: Working Tree のファイルも更新される
+    -   `--mixed`: Working Tree のファイルは更新されない(default)
 
 他に以下(上記だけでも多いが．．．)．
 
--   `git revert`: commit を revert する(逆方向に commit を適用)
--   `git cherry-pick`: 指定した commit を適用する
+-   `git revert`: commit を revert する(逆方向の変更を新たな commit として適用)
+-   `git cherry-pick`: 指定した commit を現在の branch に適用する
 
 いくつか重要なものを忘れているような気がするが，commit，つまり変更内容の記録さえ行えていれば様々にその変更(commit)を操作することができる．なお，以下注意．
 
 -   ファイル名を変更すると変更が追いにくくなるので注意(`git mv` などのコマンドもあるが)．
--   ソースファイルのバージョン管理を目的としているので，可能な限りバイナリファイル(画像など)や大きなファイルは `push` しない(`clone`)．また通常中間生成物(Cプログラムをコンパイルしてできた object file(`.o`)など)もレポジトリに入れない．
+-   ソースファイルのバージョン管理を目的としているので，可能な限りバイナリファイル(画像など)や大きなファイルはレポジトリに入れない．また通常，中間生成物(Cプログラムをコンパイルしてできた object file(`.o`)など)もレポジトリに入れない．
 -   パスワードなどが含まれないように注意する．修正して `push` したとしても履歴として残る．
 
 ## 解説 ##
@@ -703,7 +697,7 @@ app.add_middleware(
 
 -   APIへのアクセスもjQueryを用いて記述できるが([ファイル](../sec01/client-jquery.html))，ここでは`fetch`を用いて実装している．
 
--   `async`や`await`は非同期処理を実現するための修飾子．非常に理解が難しいので，こんな感じで書けば動く，程度の理解で全く問題ない(興味のある人は調べてみると良いかもしれない; 繰り返しになるが非常に理解が難しい)．
+-   `async`や`await`は非同期処理を実現するための修飾子．非常に理解が難しいので，こんな感じで書けば動く，程度の理解で全く問題ない(興味のある人は調べてみるとよいかもしれない; 繰り返しになるが非常に理解が難しい)．
 
 ### Python 補足 ###
 

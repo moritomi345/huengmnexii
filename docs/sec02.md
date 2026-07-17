@@ -14,7 +14,7 @@ title: |-
 
 ### サーバ ###
 
-以下のように`api/main.py`と`api/schemas/message.py`をダウンロードして配置し[^tree]，`uvicorn api.main:app`により以下で定義したAPIを有するサーバを起動する(仮想環境を有効化することを忘れずに)．
+以下のように`api/main.py`と`api/schemas/message.py`をダウンロードして配置し[^tree]，`uvicorn api.main:app`により以下で定義したAPIを有するサーバを起動する(仮想環境を有効化することを忘れずに)．GitHub から取り出したものを利用してもよい．
 
 [^tree]: この図は`tree --charset=ascii --dirsfirst -F`により取得した．ディレクトリの構造をツリー状に表示するコマンドである`tree`については`man tree`参照．
 
@@ -226,7 +226,7 @@ input {
 
 ## 班内で情報共有する仕組みを確立する ##
 
-(これは後でやっても良い．先に[ネットワークの準備]\(←おそらく時間がかかる)ができた人がGoogle Chatのスペースを作成するなど)
+(これは後でやってもよい．先に[ネットワークの準備](#ネットワークの準備)(←おそらく時間がかかる)ができた人がGoogle Chatのスペースを作成するなど)
 
 班内で IP address を伝え合う必要がある(あるいは今後の自由製作課題でファイルをやり取りする必要が生じるので)ので，なんらかのコラボレーションツール(チャットやファイル共有ができるもの)を使うことを強くオススメする．
 
@@ -234,7 +234,7 @@ input {
 
 特に好みがなければ[Google Chat](https://chat.google.com/)をELMSのGoogle Accountで利用するのが最も簡単(全員アカウントを持っているので)．以下に簡単に設定方法を紹介する．
 
-代表者が[スペース](https://support.google.com/chat/answer/7659784?hl=ja)を作成して，班のメンバをスペースに参加させる(メールアドレスの入力が必要)．一旦作成してしまえば，各自のPCから発言できる．スペースは[Google Chat](https://chat.google.com/) (ELMSのGoogle Accountになっていることを確認すること)の以下の `New chat` の箇所から作成できる．Space name は適当に決める(案がなければ『20XX年度MN演習II○班』や『○○と愉快な仲間たち』など何でも良い; 後で変更できる)．
+代表者が[スペース](https://support.google.com/chat/answer/7659784?hl=ja)を作成して，班のメンバをスペースに参加させる(メールアドレスの入力が必要)．一旦作成してしまえば，各自のPCから発言できる．スペースは[Google Chat](https://chat.google.com/) (ELMSのGoogle Accountになっていることを確認すること)の以下の `New chat` の箇所から作成できる．Space name は適当に決める(案がなければ『20XX年度MN演習II○班』や『○○と愉快な仲間たち』など何でもよい; 後で変更できる)．
 
 ![](images/sec02_google_chat1.png)
 
@@ -246,7 +246,7 @@ input {
 
 注意: 演習の際にWiFiで接続するネットワークのプロファイルは**プライベート**としておくこと．
 
-DefaultのWindows + WSL環境では以下の2つのIPアドレスが存在する([IPアドレスを調べる]を参照して自身のネットワーク上でのIPアドレスを調べると良い)．
+DefaultのWindows + WSL環境では以下の2つのIPアドレスが存在する([IPアドレスを調べる]を参照して自身のネットワーク上でのIPアドレスを調べるとよい)．
 
 -   Windows の IP アドレス
 -   WSL の IP アドレス
@@ -261,9 +261,18 @@ DefaultのWindows + WSL環境ではNATモード(上記の通り2つのIPアド�
 -   Windows の IP アドレス
 -   WSL の IP アドレス
 
-"Windows Subsystem for Linux Settings" (日本語では「Linux用Windowsサブシステムの設定」)というGUIによる設定プログラム(`wslsettings.exe`)が用意されている([参考](https://news.mynavi.jp/article/20241107-3060285/))ので，それを開いて Networking の箇所で Networking mode を Mirrored に変更する．
+"Windows Subsystem for Linux Settings" (日本語では「Linux用Windowsサブシステムの設定」)というGUIによる設定プログラム(`wslsettings.exe`)が用意されている([参考](https://news.mynavi.jp/article/20241107-3060285/))ので，それを開いて Networking の箇所で Networking mode を Mirrored に変更する．加えて Host Address Loopback を On にする[^address_loopback]．
 
 ![](images/sec02_windows_wsl_mirrored.png)
+
+[^address_loopback]: Host Address Loopback の説明は以下のとおりで，Windows に割り当てられた IP アドレスを用いて，WSL と Windows の間で相互に接続できるようになる．
+
+    >   Only applicable when wsl2.networkingMode is set to mirrored. When
+    >   set to True, will allow the Container to connect to the Host, or
+    >   the Host to connect to the Container, by an IP address that's
+    >   assigned to the Host. Note that the 127.0.0.1 loopback address can
+    >   always be used - this option allows for all additionally assigned
+    >   local IP addresses to be used as well.
 
 変更した後は WSL を再起動する必要がある．WSL を Install した時と同様，PowerShellで以下を実行すると，WSL を Shutdown することができる．Shutdown の後に再度 WindowsメニューからUbuntuを探して起動するか，vscode から接続すれば WSL は起動する．
 
@@ -288,7 +297,7 @@ INFO:     Waiting for application startup.
 INFO:     Application startup complete.
 ```
 
-以下により動作を確認する．
+以下により動作を確認する(Host Address Loopback が Off の場合，以下は接続できない; 班の他の人からはアクセスができる)．
 
 -   `http://192.168.11.13:8000/docs` にアクセス
 -   `client.html` を開いて URL の箇所を
@@ -302,7 +311,7 @@ uvicorn api.main:app --host 0.0.0.0
 
 ### WSL Networking mode NAT の場合 ###
 
-**Networking mode を Mirrored に変更した場合は，この箇所は飛ばして良い**
+**Networking mode を Mirrored に変更した場合は，この箇所は飛ばしてよい**
 
 たとえば WSL の IP アドレスが `172.28.139.139` であるとして，この IP アドレスでサーバを起動するには，以下のように`--host`オプションを利用する．
 
@@ -348,7 +357,9 @@ Windowsの場合(Macでも同様かもしれない; [参考](https://support.app
 
 [^port]: ネットワーク構成論の講義や演習でやります．
 
-`Windows Defender Firewall with Advanced Security` を開いて，`Inbound Rules` に以下の `New Rule` を追加する．なお，設定の後，再起動が必要である．
+`Windows Defender Firewall with Advanced Security` (日本語では「セキュリティが強化された Windows Defender ファイアウォール」[^english_windows]; WFAS)を開いて，`Inbound Rules` に以下の `New Rule` を追加する．なお，試した範囲ではOSの再起動は不要である(うまく動作しない場合は再起動を試してみるのもよい)．
+
+[^english_windows]: Windows を日本語の設定で利用しているとこのように用語が複雑で直感的でないので，Windows (に限らず開発元言語が英語のもの)は英語の設定で利用したほうがよいと著者は考えている．Windows キーから検索する際に英語で検索した方が簡単に目的のものを探すことができる．
 
 -   Rule Type: Port
 -   Name: fastapi 等適当で構わない(後で思い出せるような名前にしておく)
@@ -372,7 +383,7 @@ Windowsの場合(Macでも同様かもしれない; [参考](https://support.app
 
 ### Portフォワーディングの設定 ###
 
-**Networking mode を Mirrored に変更した場合は，この箇所は飛ばして良い**
+**Networking mode を Mirrored に変更した場合は，この箇所は飛ばしてよい**
 
 Windows において，以下により外部からの通信を内部に転送する設定を行う．ここでは以下の想定をしている．
 
@@ -444,7 +455,7 @@ uvicorn api.main:app --host 0.0.0.0
 
 -   Windows の IP アドレス: `192.168.11.13`
 
-上記設定で `http://192.168.11.13:8000/docs` にアクセスできるようになっているはずである．自身で起動したサーバに自身の NotePC からアクセスできるか確認せよ．
+上記設定で `http://192.168.11.13:8000/docs` にアクセスできるようになっているはずである(Networking mode が Mirrored の場合は，Host Address Loopback が On である必要がある)．自身で起動したサーバに自身の計算機(NotePC)からアクセスできるか確認せよ．
 
 補足:
 
